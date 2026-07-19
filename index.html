@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#fff5ef" />
+  <title>Mẹ mua điện thoại cho con nhé</title>
+  <style>
+    :root{
+      --pink:#f64072;
+      --pink2:#ff7d9f;
+      --orange:#ff9e24;
+      --purple:#8d49e8;
+      --text:#4d2b2a;
+      --soft:#fff7f0;
+      --shadow:0 18px 55px rgba(132,49,77,.16);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;min-height:100%;font-family:Arial,Helvetica,sans-serif}
+    body{
+      min-height:100dvh;
+      overflow:hidden;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 15% 15%,rgba(255,199,215,.45),transparent 28%),
+        radial-gradient(circle at 85% 90%,rgba(225,208,255,.5),transparent 30%),
+        linear-gradient(145deg,#fffdf9,#fff1f5);
+    }
+    .app{
+      min-height:100dvh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:14px;
+      position:relative;
+      isolation:isolate;
+    }
+    .card{
+      width:min(100%,500px);
+      max-height:calc(100dvh - 28px);
+      overflow-y:auto;
+      scrollbar-width:none;
+      background:rgba(255,255,255,.88);
+      backdrop-filter:blur(14px);
+      border:1px solid rgba(255,255,255,.95);
+      border-radius:32px;
+      box-shadow:var(--shadow);
+      padding:24px 18px 28px;
+      text-align:center;
+      position:relative;
+    }
+    .card::-webkit-scrollbar{display:none}
+    .step{display:none;animation:fade .4s ease}
+    .step.active{display:block}
+    @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+    .badge{
+      display:inline-block;
+      background:linear-gradient(135deg,var(--pink),var(--pink2));
+      color:#fff;
+      font-weight:800;
+      padding:9px 16px;
+      border-radius:999px;
+      margin-bottom:12px;
+      font-size:14px;
+    }
+    h1,h2{margin:8px 0 18px;line-height:1.18;color:#d73562}
+    h1{font-size:clamp(31px,8vw,46px)}
+    h2{font-size:clamp(28px,7vw,39px)}
+    p{line-height:1.55;color:#704c55}
+    .reasons{display:grid;gap:13px;margin:18px 0 24px}
+    .reason{
+      display:grid;
+      grid-template-columns:120px 1fr;
+      gap:13px;
+      align-items:center;
+      text-align:left;
+      background:#fff;
+      border-radius:22px;
+      padding:10px;
+      border:1px solid #f2ddd5;
+      box-shadow:0 8px 24px rgba(87,46,44,.07);
+    }
+    .reason img{
+      width:120px;
+      height:112px;
+      object-fit:cover;
+      border-radius:17px;
+    }
+    .reason h3{margin:0 0 6px;font-size:18px;color:#4b2929}
+    .reason p{margin:0;font-size:14px}
+    .buttons{
+      width:100%;
+      min-height:150px;
+      position:relative;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:14px;
+      margin-top:8px;
+    }
+    button{
+      border:0;
+      border-radius:999px;
+      padding:16px 30px;
+      font-size:18px;
+      font-weight:800;
+      cursor:pointer;
+      transition:.2s;
+      -webkit-tap-highlight-color:transparent;
+    }
+    button:active{transform:scale(.97)}
+    .ok{
+      min-width:190px;
+      color:#fff;
+      background:linear-gradient(135deg,var(--pink),var(--pink2));
+      box-shadow:0 12px 25px rgba(246,64,114,.25);
+    }
+    .no{
+      min-width:120px;
+      color:#fff;
+      background:linear-gradient(135deg,var(--orange),#ffbd4c);
+      position:absolute;
+      top:72px;
+      left:50%;
+      transform:translateX(-50%);
+      touch-action:none;
+    }
+    .promise{
+      background:#fff;
+      border:1px solid #f3d9df;
+      border-radius:26px;
+      padding:24px 20px;
+      margin:18px 0 22px;
+      box-shadow:0 10px 28px rgba(92,46,66,.08);
+    }
+    .promise p{font-size:19px;line-height:1.65;margin:0}
+    .calendar-wrap{display:grid;gap:16px;margin:14px 0 20px}
+    .month{
+      background:#fff;
+      border-radius:22px;
+      padding:14px;
+      border:1px solid #eadcf7;
+      box-shadow:0 8px 24px rgba(91,53,135,.07);
+    }
+    .month-title{font-weight:800;color:#6d35bc;margin-bottom:10px;font-size:17px}
+    .weekdays,.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+    .weekdays div{font-size:12px;font-weight:800;color:#7a61a0;padding:3px 0}
+    .day{
+      aspect-ratio:1;
+      border:1px solid #ece2f8;
+      border-radius:11px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:14px;
+      font-weight:700;
+      color:#4e3f65;
+      cursor:pointer;
+      background:#fff;
+      user-select:none;
+    }
+    .day.empty{visibility:hidden}
+    .day.selected{
+      color:#fff;
+      border-color:transparent;
+      background:linear-gradient(135deg,var(--purple),#b765ef);
+      box-shadow:0 7px 16px rgba(141,73,232,.23);
+    }
+    .time-title{font-weight:800;margin:8px 0 10px;color:#6d35bc}
+    .times{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:9px;
+      margin-bottom:22px;
+    }
+    .time{
+      border:1px solid #e4d6f2;
+      background:#fff;
+      color:#57436f;
+      border-radius:14px;
+      padding:12px 6px;
+      font-weight:800;
+      cursor:pointer;
+    }
+    .time.selected{
+      background:#eee3ff;
+      border-color:#9850e4;
+      color:#6e31ba;
+    }
+    .summary{
+      text-align:left;
+      background:#fff;
+      border-radius:22px;
+      padding:20px;
+      margin:16px 0 20px;
+      border:1px solid #eddff6;
+      box-shadow:0 9px 25px rgba(87,55,118,.08);
+    }
+    .summary div{margin:10px 0;line-height:1.5}
+    .purple{
+      min-width:210px;
+      color:#fff;
+      background:linear-gradient(135deg,var(--purple),#a85bea);
+      box-shadow:0 12px 25px rgba(141,73,232,.24);
+    }
+    .toast{
+      position:fixed;
+      left:50%;
+      bottom:calc(18px + env(safe-area-inset-bottom));
+      transform:translateX(-50%) translateY(120px);
+      background:#5f335f;
+      color:#fff;
+      padding:12px 18px;
+      border-radius:999px;
+      font-size:14px;
+      transition:.3s;
+      z-index:30;
+      white-space:nowrap;
+    }
+    .toast.show{transform:translateX(-50%) translateY(0)}
+    .fall-layer{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
+    .fall{position:absolute;top:-40px;opacity:.8;animation:fall linear forwards}
+    @keyframes fall{to{transform:translateY(110dvh) rotate(520deg);opacity:.12}}
+
+
+    .final-card{
+      background:
+        radial-gradient(circle at top left,rgba(255,220,230,.65),transparent 34%),
+        radial-gradient(circle at bottom right,rgba(225,211,255,.65),transparent 34%),
+        #fff;
+    }
+    .made-by{
+      font-size:15px;
+      color:#8b6575;
+      margin-bottom:5px;
+      font-weight:700;
+      letter-spacing:.5px;
+    }
+    .author{
+      font-size:30px;
+      font-weight:900;
+      color:#d73562;
+      margin-bottom:18px;
+      text-shadow:0 6px 15px rgba(215,53,98,.14);
+    }
+    .funny-lines{
+      display:grid;
+      gap:10px;
+      text-align:left;
+    }
+    .funny-lines p{
+      margin:0;
+      background:rgba(255,255,255,.84);
+      border:1px solid #f2dce6;
+      border-radius:16px;
+      padding:13px 14px;
+      font-size:15px;
+      line-height:1.5;
+      box-shadow:0 7px 20px rgba(92,45,69,.06);
+    }
+    .final-actions{
+      display:grid;
+      gap:12px;
+      justify-items:center;
+      margin-top:16px;
+    }
+    .confetti{
+      position:fixed;
+      width:10px;
+      height:16px;
+      top:-20px;
+      z-index:120;
+      pointer-events:none;
+      animation:confettiFall linear forwards;
+      border-radius:3px;
+    }
+    @keyframes confettiFall{
+      to{
+        transform:translate3d(var(--drift),110dvh,0) rotate(900deg);
+        opacity:.2;
+      }
+    }
+
+    .heart-burst{
+      position:fixed;
+      left:50%;
+      top:55%;
+      pointer-events:none;
+      z-index:100;
+      font-size:28px;
+      animation:burst 1.8s ease-out forwards;
+    }
+    @keyframes burst{
+      from{transform:translate(-50%,-50%) scale(.7);opacity:1}
+      to{transform:translate(var(--x),var(--y)) scale(1.6) rotate(var(--r));opacity:0}
+    }
+
+    @media(max-width:390px){
+      .reason{grid-template-columns:95px 1fr}
+      .reason img{width:95px;height:100px}
+      .reason h3{font-size:16px}
+      .reason p{font-size:13px}
+    }
+  </style>
+</head>
+<body>
+  <div class="fall-layer" id="fallLayer"></div>
+
+  <main class="app">
+    <section class="card">
+
+      <div class="step active" id="step1">
+        <div class="badge">Bước 1/3</div>
+        <h1>Mẹ mua điện thoại cho con nhé 🥺</h1>
+        <p>Con có 3 lí do rất chính đáng đây ạ 👇</p>
+
+        <div class="reasons">
+          <article class="reason">
+            <img src="assets/may-nhanh-nong.png" alt="Minh họa điện thoại nóng">
+            <div>
+              <h3>Máy nhanh nóng 🔥</h3>
+              <p>Dùng một chút là nóng ran, học online hay gọi video cũng như cầm lò sưởi mini.</p>
+            </div>
+          </article>
+
+          <article class="reason">
+            <img src="assets/may-bi-lag.png" alt="Minh họa điện thoại bị lag">
+            <div>
+              <h3>Máy bị lag 🌀</h3>
+              <p>Mở ứng dụng lâu, chuyển màn hình giật giật, đang học mà máy đứng hình trước cả con.</p>
+            </div>
+          </article>
+
+          <article class="reason">
+            <img src="assets/het-dung-luong.png" alt="Minh họa điện thoại hết dung lượng">
+            <div>
+              <h3>Hết dung lượng 📁</h3>
+              <p>Bộ nhớ đầy liên tục, không đủ chỗ lưu tài liệu, ảnh và ứng dụng cần thiết cho việc học.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="buttons" id="buttonArea1">
+          <button class="ok" onclick="goTo(2)">Oke ạ 💖</button>
+          <button class="no" id="noBtn1">Không 😅</button>
+        </div>
+      </div>
+
+      <div class="step" id="step2">
+        <div class="badge">Bước 2/3</div>
+        <h2>Cam kết của con 💗</h2>
+        <div class="promise">
+          <p>
+            Cam kết sẽ học nghiêm túc, kì sau cố gắng qua hết mọi môn,
+            nếu có môn nào khó quá thì chỉ được trượt nhiều nhất 1 môn.
+          </p>
+        </div>
+        <div class="buttons" id="buttonArea2">
+          <button class="ok" onclick="goTo(3)">Oke ạ 💖</button>
+          <button class="no" id="noBtn2" style="background:linear-gradient(135deg,#b8b8b8,#d5d5d5)">Không 😅</button>
+        </div>
+      </div>
+
+      <div class="step" id="step3">
+        <div class="badge" style="background:linear-gradient(135deg,#8345dd,#a863ed)">Bước 3/3</div>
+        <h2>Chọn ngày mẹ rảnh nhé 📅</h2>
+        <p>Con chờ ngày đó ạaa 🥰</p>
+
+        <div class="calendar-wrap">
+          <div class="month">
+            <div class="month-title">Tháng 7 / 2026</div>
+            <div class="weekdays">
+              <div>T2</div><div>T3</div><div>T4</div><div>T5</div><div>T6</div><div>T7</div><div>CN</div>
+            </div>
+            <div class="days" id="julyDays"></div>
+          </div>
+
+          <div class="month">
+            <div class="month-title">Tháng 8 / 2026</div>
+            <div class="weekdays">
+              <div>T2</div><div>T3</div><div>T4</div><div>T5</div><div>T6</div><div>T7</div><div>CN</div>
+            </div>
+            <div class="days" id="augustDays"></div>
+          </div>
+        </div>
+
+        <div class="time-title">Chọn giờ ⏰</div>
+        <div class="times">
+          <div class="time">08:00</div>
+          <div class="time">09:00</div>
+          <div class="time">10:00</div>
+          <div class="time">11:00</div>
+          <div class="time">12:00</div>
+          <div class="time">13:00</div>
+          <div class="time">14:00</div>
+          <div class="time">15:00</div>
+          <div class="time">16:00</div>
+          <div class="time">17:00</div>
+          <div class="time">18:00</div>
+          <div class="time">19:00</div>
+          <div class="time">20:00</div>
+          <div class="time">21:00</div>
+          <div class="time">22:00</div>
+          <div class="time">23:00</div>
+        </div>
+
+        <button class="purple" onclick="finish()">Xong rồi mẹ ơi 💕</button>
+      </div>
+
+      <div class="step" id="step4">
+        <div class="badge" style="background:linear-gradient(135deg,#8345dd,#a863ed)">Bước 4/5</div>
+        <h2>Kết quả cuộc bình chọn 📱💖</h2>
+        <div class="summary" id="summary"></div>
+
+        <div class="promise" style="margin-top:12px">
+          <p style="font-size:20px;font-weight:800;color:#d73562">
+            “Oke con zai út iu, về mẹ mua điện thoại cho” 😌📱
+          </p>
+          <p style="font-size:14px;margin-top:10px">
+            Kết quả bình chọn: 100% đồng ý, 0% từ chối vì nút “Không” chạy nhanh quá mẹ không bắt được 😂
+          </p>
+        </div>
+
+        <button class="purple" onclick="copyPlan()">📋 Copy lịch và gửi cho mẹ</button>
+      </div>
+
+      <div class="step" id="step5">
+        <div class="badge" style="background:linear-gradient(135deg,#f64072,#ff7d9f)">Bước 5/5</div>
+        <h2>Copy thành công rồi mẹ ơi 💕</h2>
+        <div class="promise">
+          <p style="font-size:21px;font-weight:800;color:#d73562">
+            Con cảm ơn mẹ nhiều lắm ❤️
+          </p>
+          <p>
+            Lịch đã được copy. Giờ con chỉ việc gửi cho mẹ và chờ ngày được đón “em điện thoại mới” về nhà thôi 😆📱
+          </p>
+        </div>
+        <button class="ok" onclick="goTo(6)">Xem phần cuối ➜</button>
+      </div>
+
+      <div class="step" id="step6">
+        <div class="badge" style="background:linear-gradient(135deg,#f64072,#8d49e8)">Bước 6/6</div>
+        <h2>Cảm ơn mẹ đã xem đến đây 🎉</h2>
+
+        <div class="promise final-card">
+          <div class="made-by">Made with ❤️ by</div>
+          <div class="author">Cao Duy Hải</div>
+
+          <div class="funny-lines">
+            <p>😂 Kinh nghiệm đấy mẹ ạ, trang này hơn 1500 dòng code, con ngồi làm mất nguyên 1 ngày 1 đêm đấy.</p>
+            <p>📱 Mẹ mà không mua điện thoại thì phí công coder lắm luôn.</p>
+            <p>☕ Con thức khuya chỉ để làm cái phiếu khảo sát này đó.</p>
+            <p>🥹 Đọc đến đây tức là mẹ đã bị thuyết phục khoảng 99,99% rồi.</p>
+            <p>❤️ Nếu mẹ vẫn chưa đồng ý thì... con sẽ cập nhật Version 2.0 mạnh hơn nữa 😂</p>
+          </div>
+        </div>
+
+        <div class="final-actions">
+          <button class="ok" onclick="restart()">Quay lại từ đầu ↻</button>
+          <button class="purple" onclick="finalAgree()">Mẹ đồng ý luôn nha ❤️</button>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <div class="toast" id="toast">Đã copy ❤️</div>
+
+  <script>
+    let selectedDate = "";
+    let selectedTime = "";
+
+    function goTo(n){
+      document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));
+      document.getElementById('step'+n).classList.add('active');
+      document.querySelector('.card').scrollTop=0;
+      if(n===2 || n===4) celebrate();
+      if(navigator.vibrate) navigator.vibrate(35);
+    }
+
+    function setupRunaway(btnId, areaId){
+      const btn=document.getElementById(btnId);
+      const area=document.getElementById(areaId);
+
+      function move(){
+        const a=area.getBoundingClientRect();
+        const b=btn.getBoundingClientRect();
+        const maxX=Math.max(8,a.width-b.width-8);
+        const maxY=Math.max(65,a.height-b.height-6);
+        btn.style.left=(Math.random()*maxX)+'px';
+        btn.style.top=(55+Math.random()*Math.max(8,maxY-55))+'px';
+        btn.style.transform='none';
+      }
+
+      ['mouseenter','pointerdown','touchstart','click'].forEach(evt=>{
+        btn.addEventListener(evt,e=>{
+          e.preventDefault();
+          move();
+        },{passive:false});
+      });
+    }
+
+    setupRunaway('noBtn1','buttonArea1');
+    setupRunaway('noBtn2','buttonArea2');
+
+    function renderMonth(year,month,containerId){
+      const container=document.getElementById(containerId);
+      const first=new Date(year,month-1,1);
+      let start=first.getDay();
+      start=start===0?6:start-1;
+      const total=new Date(year,month,0).getDate();
+
+      for(let i=0;i<start;i++){
+        const e=document.createElement('div');
+        e.className='day empty';
+        container.appendChild(e);
+      }
+
+      for(let d=1;d<=total;d++){
+        const el=document.createElement('div');
+        el.className='day';
+        el.textContent=d;
+        el.dataset.date=`${year}-${String(month).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+        el.addEventListener('click',()=>{
+          document.querySelectorAll('.day.selected').forEach(x=>x.classList.remove('selected'));
+          el.classList.add('selected');
+          selectedDate=el.dataset.date;
+        });
+        container.appendChild(el);
+      }
+    }
+
+    renderMonth(2026,7,'julyDays');
+    renderMonth(2026,8,'augustDays');
+
+    document.querySelectorAll('.time').forEach(el=>{
+      el.addEventListener('click',()=>{
+        document.querySelectorAll('.time.selected').forEach(x=>x.classList.remove('selected'));
+        el.classList.add('selected');
+        selectedTime=el.textContent.trim();
+      });
+    });
+
+    function finish(){
+      if(!selectedDate || !selectedTime){
+        showToast('Mẹ chọn đủ ngày và giờ nhé 🥺');
+        return;
+      }
+      const dateText=new Date(selectedDate+'T00:00:00').toLocaleDateString('vi-VN',{
+        weekday:'long',day:'2-digit',month:'2-digit',year:'numeric'
+      });
+      document.getElementById('summary').innerHTML=`
+        <div>📱 <b>Nội dung:</b> Mẹ đồng ý mua điện thoại cho con</div>
+        <div>📅 <b>Ngày:</b> ${dateText}</div>
+        <div>⏰ <b>Giờ:</b> ${selectedTime}</div>
+        <div>📚 <b>Cam kết:</b> Con sẽ học nghiêm túc và cố gắng qua hết các môn.</div>
+      `;
+      goTo(4);
+    }
+
+    async function copyPlan(){
+      const extra =
+`\n💖 Kết quả bình chọn:\n“Oke con zai út iu, về mẹ mua điện thoại cho” 😌📱\n100% đồng ý, 0% từ chối 😂`;
+      const text=document.getElementById('summary').innerText + extra;
+
+      try{
+        await navigator.clipboard.writeText(text);
+      }catch{
+        const ta=document.createElement('textarea');
+        ta.value=text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      }
+
+      showToast('Đã copy lịch thành công ❤️');
+      heartStorm();
+      playMotherMelody();
+
+      setTimeout(()=>{
+        goTo(5);
+        heartStorm();
+      },1100);
+    }
+
+    function restart(){
+      selectedDate="";
+      selectedTime="";
+      document.querySelectorAll('.day.selected,.time.selected')
+        .forEach(x=>x.classList.remove('selected'));
+      goTo(1);
+    }
+
+    function heartStorm(){
+      const emojis=['❤️','💖','💕','💗','🌸','✨'];
+      for(let i=0;i<70;i++){
+        const el=document.createElement('span');
+        el.className='heart-burst';
+        el.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+        el.style.setProperty('--x',(-420+Math.random()*840)+'px');
+        el.style.setProperty('--y',(-520+Math.random()*880)+'px');
+        el.style.setProperty('--r',(-360+Math.random()*720)+'deg');
+        el.style.left=(20+Math.random()*60)+'%';
+        el.style.top=(45+Math.random()*25)+'%';
+        el.style.animationDelay=(Math.random()*.55)+'s';
+        document.body.appendChild(el);
+        setTimeout(()=>el.remove(),2600);
+      }
+      celebrate();
+    }
+
+    function playMotherMelody(){
+      try{
+        const AudioContext=window.AudioContext||window.webkitAudioContext;
+        const ctx=new AudioContext();
+        const master=ctx.createGain();
+        master.gain.setValueAtTime(0.0001,ctx.currentTime);
+        master.gain.exponentialRampToValueAtTime(0.17,ctx.currentTime+0.08);
+        master.connect(ctx.destination);
+
+        // Giai điệu piano chuông ngắn, nguyên bản, ấm áp về tình mẹ.
+        const notes=[
+          [261.63,.00,.42],[329.63,.42,.42],[392.00,.84,.55],
+          [349.23,1.42,.40],[329.63,1.84,.42],[293.66,2.28,.55],
+          [261.63,2.88,.42],[329.63,3.30,.42],[392.00,3.72,.55],
+          [440.00,4.30,.42],[392.00,4.74,.45],[349.23,5.22,.70],
+          [329.63,5.95,.42],[293.66,6.38,.42],[261.63,6.82,.95]
+        ];
+
+        notes.forEach(([freq,start,dur])=>{
+          const osc=ctx.createOscillator();
+          const gain=ctx.createGain();
+          osc.type='sine';
+          osc.frequency.value=freq;
+          gain.gain.setValueAtTime(0.0001,ctx.currentTime+start);
+          gain.gain.exponentialRampToValueAtTime(0.22,ctx.currentTime+start+.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001,ctx.currentTime+start+dur);
+          osc.connect(gain);
+          gain.connect(master);
+          osc.start(ctx.currentTime+start);
+          osc.stop(ctx.currentTime+start+dur+.05);
+        });
+
+        master.gain.exponentialRampToValueAtTime(0.0001,ctx.currentTime+7.9);
+        setTimeout(()=>ctx.close(),8500);
+      }catch(e){
+        console.log('Thiết bị không hỗ trợ phát giai điệu tự động.');
+      }
+    }
+
+
+    function finalAgree(){
+      showToast('Mẹ đồng ý rồi nha ❤️');
+      heartStorm();
+      confettiStorm();
+      playMotherMelody();
+      if(navigator.vibrate) navigator.vibrate([80,50,80,50,140]);
+    }
+
+    function confettiStorm(){
+      const colors=['#f64072','#ff9e24','#8d49e8','#55c2ff','#ffd84d','#54d98c'];
+      for(let i=0;i<90;i++){
+        const c=document.createElement('span');
+        c.className='confetti';
+        c.style.left=Math.random()*100+'vw';
+        c.style.background=colors[Math.floor(Math.random()*colors.length)];
+        c.style.setProperty('--drift',(-180+Math.random()*360)+'px');
+        c.style.animationDuration=(2.8+Math.random()*2.8)+'s';
+        c.style.animationDelay=(Math.random()*.7)+'s';
+        document.body.appendChild(c);
+        setTimeout(()=>c.remove(),6500);
+      }
+    }
+
+    function showToast(msg){
+      const t=document.getElementById('toast');
+      t.textContent=msg;
+      t.classList.add('show');
+      setTimeout(()=>t.classList.remove('show'),1900);
+    }
+
+    function createFall(chars,count,minDur=6,maxDur=12){
+      const layer=document.getElementById('fallLayer');
+      for(let i=0;i<count;i++){
+        const el=document.createElement('span');
+        el.className='fall';
+        el.textContent=chars[Math.floor(Math.random()*chars.length)];
+        el.style.left=Math.random()*100+'vw';
+        el.style.fontSize=(15+Math.random()*18)+'px';
+        el.style.animationDuration=(minDur+Math.random()*(maxDur-minDur))+'s';
+        el.style.animationDelay=(-Math.random()*maxDur)+'s';
+        layer.appendChild(el);
+      }
+    }
+
+    function celebrate(){
+      const layer=document.getElementById('fallLayer');
+      for(let i=0;i<22;i++){
+        const el=document.createElement('span');
+        el.className='fall';
+        el.textContent=['💖','💕','✨','📱'][Math.floor(Math.random()*4)];
+        el.style.left=Math.random()*100+'vw';
+        el.style.fontSize=(18+Math.random()*22)+'px';
+        el.style.animationDuration=(2.7+Math.random()*3)+'s';
+        layer.appendChild(el);
+        setTimeout(()=>el.remove(),6500);
+      }
+    }
+
+    createFall(['✨','💗','🌸'],24);
+  </script>
+</body>
+</html>

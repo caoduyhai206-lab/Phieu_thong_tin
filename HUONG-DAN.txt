@@ -1,0 +1,20 @@
+HƯỚNG DẪN ĐĂNG LÊN GITHUB PAGES
+
+1. Giải nén file ZIP.
+2. Upload file index.html và toàn bộ thư mục assets lên repository.
+3. Vào Settings > Pages.
+4. Chọn Deploy from a branch.
+5. Chọn branch main và thư mục /(root), sau đó Save.
+6. Đợi khoảng 1-3 phút rồi mở link GitHub Pages.
+
+NỘI DUNG ĐẦY ĐỦ 6 BƯỚC:
+- Bước 1: Xin mẹ mua điện thoại + 3 lý do + hình minh họa châm biếm.
+- Bước 2: Lời cam kết học tập.
+- Bước 3: Chọn ngày trong tháng 7, tháng 8 năm 2026 và chọn giờ.
+- Bước 4: Kết quả bình chọn + nút copy lịch.
+- Bước 5: Mưa trái tim + giai điệu ấm áp sau khi copy.
+- Bước 6: Made with ❤️ by Cao Duy Hải + các câu châm biếm vui + pháo giấy.
+
+LƯU Ý:
+- Phải upload cả thư mục assets.
+- Âm thanh chỉ phát sau khi người dùng bấm nút vì trình duyệt chặn tự động phát.
